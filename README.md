@@ -51,7 +51,11 @@ The pipeline has three main tasks:
 3. Reassemble Message (PythonOperator): Sorts messages by order number and concatenates the word fields to form the full message.
 
 Design
-The DAG was designed with several key considerations in mind. The SqsSensor is used to allow Airflow to wait for messages in the SQS queue without consuming them prematurely, ensuring that messages are only processed once they are ready. The PythonOperator provides flexibility to implement custom logic for both fetching messages from SQS and reassembling them into the final message. Instead of assuming a fixed number of messages, the pipeline dynamically fetches all currently available messages and exits once they have been retrieved, making it more robust and adaptable. Finally, using a Dockerized Airflow environment simplifies setup, ensures consistency across different systems, and allows the DAG to run reliably in a contained environment.
+The DAG was designed with several key considerations in mind. 
+- The SqsSensor is used to allow Airflow to wait for messages in the SQS queue without consuming them prematurely, ensuring that messages are only processed once they are ready. The PythonOperator provides flexibility to implement custom logic for both fetching messages from SQS and reassembling them into the final message. Instead of assuming a fixed number of messages, the pipeline dynamically fetches all currently available messages and exits once they have been retrieved, making it more robust and adaptable. Finally, using a Dockerized Airflow environment simplifies setup, ensures consistency across different systems, and allows the DAG to run reliably in a contained environment.
+
+Example output:
+<img width="887" height="66" alt="Screenshot 2025-11-11 at 9 53 53 PM" src="https://github.com/user-attachments/assets/d5ecc10d-8693-40b0-ba76-782c7c17c455" />
 
 
 
