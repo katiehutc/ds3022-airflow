@@ -9,7 +9,7 @@ import time
 session = boto3.Session()
 sqs = session.client("sqs", region_name="us-east-1")
 
-url = "https://sqs.us-east-1.amazonaws.com/440848399208/ehe9vz"
+url = ""
 num_messages = 21
 
 def fetch_messages(**context):
